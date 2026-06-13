@@ -1,0 +1,55 @@
+<div class="register-container">
+  <mat-card class="register-card">
+    <h2>Crear Cuenta</h2>
+    <p class="subtitle">Regístrate para gestionar tus productos y wishlist</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <!-- Name -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nombre Completo</mat-label>
+        <input matInput type="text" formControlName="name" placeholder="Ej. Juan Pérez">
+        @if (registerForm.get('name')?.touched && registerForm.get('name')?.invalid) {
+          <mat-error>El nombre es requerido (mínimo 3 caracteres)</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Email -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Correo Electrónico</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="ejemplo@correo.com">
+        @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+          <mat-error>Introduce un correo válido</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" formControlName="password" placeholder="Mínimo 4 caracteres">
+        @if (registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+          <mat-error>La contraseña es requerida (mínimo 4 caracteres)</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Role -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Rol de Usuario</mat-label>
+        <mat-select formControlName="idrol">
+          @for (role of roles; track role.value) {
+            <mat-option [value]="role.value">{{ role.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Action Button -->
+      <button mat-flat-button color="primary" type="submit" class="full-width register-btn" [disabled]="registerForm.invalid">
+        Registrarse
+      </button>
+    </form>
+
+    <div class="footer-actions">
+      <span>¿Ya tienes cuenta?</span>
+      <button mat-button color="accent" (click)="goToLogin()">Inicia Sesión</button>
+    </div>
+  </mat-card>
+</div>

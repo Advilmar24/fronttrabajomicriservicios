@@ -1,0 +1,50 @@
+<div class="notifications-container">
+  <div class="notifications-header">
+    <h1>Centro de Notificaciones</h1>
+    <p>Mantente al día con los cambios en tu lista de deseos y la disponibilidad de productos.</p>
+  </div>
+
+  @if (loading) {
+    <div class="spinner-placeholder">
+      <p>Cargando notificaciones...</p>
+    </div>
+  } @else if (notifications.length === 0) {
+    <div class="empty-state">
+      <mat-icon class="empty-icon">notifications_none</mat-icon>
+      <h3>No tienes notificaciones</h3>
+      <p>Te notificaremos cuando realices cambios en tus productos de interés.</p>
+    </div>
+  } @else {
+    <div class="unread-summary" *ngIf="getUnreadCount() > 0">
+      <mat-icon>info_outline</mat-icon>
+      <span>Tienes <b>{{ getUnreadCount() }}</b> notificaciones sin leer.</span>
+    </div>
+
+    <div class="notifications-list">
+      @for (n of notifications; track n.id) {
+        <div class="notification-item" [class.unread]="n.estado === 'PENDIENTE'">
+          <div class="item-icon-container">
+            <mat-icon class="noti-icon" [class.unread-icon]="n.estado === 'PENDIENTE'">
+              {{ n.estado === 'PENDIENTE' ? 'notifications_active' : 'notifications' }}
+            </mat-icon>
+          </div>
+          
+          <div class="item-content">
+            <p class="message">{{ n.mensaje }}</p>
+            <span class="date">{{ n.fecha | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+
+          <div class="item-actions">
+            @if (n.estado === 'PENDIENTE') {
+              <button mat-icon-button class="mark-read-btn" (click)="marcarComoLeida(n.id)" title="Marcar como leída">
+                <mat-icon>done</mat-icon>
+              </button>
+            } @else {
+              <span class="read-badge">Leída</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

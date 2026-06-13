@@ -1,0 +1,36 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <h2>Iniciar Sesión</h2>
+    <p class="subtitle">Ingresa tus credenciales para acceder a la plataforma</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <!-- Email -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Correo Electrónico</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="ejemplo@correo.com">
+        @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+          <mat-error>Introduce un correo válido</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" formControlName="password" placeholder="Tu contraseña">
+        @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+          <mat-error>La contraseña es requerida</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Action Button -->
+      <button mat-flat-button color="primary" type="submit" class="full-width login-btn" [disabled]="loginForm.invalid">
+        Ingresar
+      </button>
+    </form>
+
+    <div class="footer-actions">
+      <span>¿No tienes cuenta?</span>
+      <button mat-button color="accent" (click)="goToRegister()">Regístrate</button>
+    </div>
+  </mat-card>
+</div>

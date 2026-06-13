@@ -1,0 +1,100 @@
+<div class="wishlist-container">
+  <div class="wishlist-header">
+    <h1>Mi Lista de Deseos</h1>
+    <p>Gestiona los productos que has guardado e interactúa con tu historial de actividad.</p>
+  </div>
+
+  <mat-tab-group class="wishlist-tabs" animationDuration="300ms">
+    <!-- Wishlist Items Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">favorite</mat-icon>
+        <span>Mi Lista ({{ wishlistItems.length }})</span>
+      </ng-template>
+
+      <div class="tab-content">
+        @if (loading) {
+          <div class="spinner-placeholder">
+            <p>Cargando lista de deseos...</p>
+          </div>
+        } @else if (wishlistItems.length === 0) {
+          <div class="empty-state">
+            <mat-icon class="empty-icon">favorite_border</mat-icon>
+            <h3>Tu lista de deseos está vacía</h3>
+            <p>Navega a nuestro catálogo para agregar algunos de tus productos preferidos.</p>
+          </div>
+        } @else {
+          <div class="wishlist-grid">
+            @for (item of wishlistItems; track item.wishlistId) {
+              <mat-card class="wishlist-card">
+                <div class="card-top">
+                  <span class="category">{{ item.categoria }}</span>
+                  <button mat-icon-button class="delete-btn" (click)="eliminarItem(item.wishlistId, item.nombre, item.productId)" title="Eliminar de la lista">
+                    <mat-icon>delete_outline</mat-icon>
+                  </button>
+                </div>
+                <mat-card-content class="card-body">
+                  <h3 class="item-title">{{ item.nombre }}</h3>
+                  <p class="item-desc">{{ item.descripcion }}</p>
+                  
+                  <div class="item-footer">
+                    <span class="price">${{ item.precio | number:'1.2-2' }}</span>
+                    <span class="added-date">Agregado: {{ item.fechaAgregado | date:'dd/MM/yyyy' }}</span>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            }
+          </div>
+        }
+      </div>
+    </mat-tab>
+
+    <!-- History Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">history</mat-icon>
+        <span>Historial de Actividad</span>
+      </ng-template>
+
+      <div class="tab-content">
+        @if (historyItems.length === 0) {
+          <div class="empty-state">
+            <mat-icon class="empty-icon">history</mat-icon>
+            <h3>No hay registro de actividad</h3>
+            <p>Tus acciones sobre la wishlist se registrarán aquí.</p>
+          </div>
+        } @else {
+          <div class="table-container">
+            <table mat-table [dataSource]="historyItems" class="history-table">
+              
+              <!-- Product Column -->
+              <ng-container matColumnDef="producto">
+                <th mat-header-cell *matHeaderCellDef> Producto </th>
+                <td mat-cell *matCellDef="let element"> {{element.nombreProducto}} </td>
+              </ng-container>
+
+              <!-- Action Column -->
+              <ng-container matColumnDef="accion">
+                <th mat-header-cell *matHeaderCellDef> Acción </th>
+                <td mat-cell *matCellDef="let element">
+                  <span class="action-badge" [class.action-add]="element.accion === 'Agregado'" [class.action-remove]="element.accion === 'Eliminado'">
+                    {{element.accion}}
+                  </span>
+                </td>
+              </ng-container>
+
+              <!-- Date Column -->
+              <ng-container matColumnDef="fecha">
+                <th mat-header-cell *matHeaderCellDef> Fecha y Hora </th>
+                <td mat-cell *matCellDef="let element"> {{element.fecha | date:'dd/MM/yyyy HH:mm'}} </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="historyDisplayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: historyDisplayedColumns;"></tr>
+            </table>
+          </div>
+        }
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

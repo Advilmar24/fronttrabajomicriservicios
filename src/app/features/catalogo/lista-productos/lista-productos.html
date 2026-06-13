@@ -1,0 +1,44 @@
+<div class="catalog-container">
+  <div class="catalog-header">
+    <h1>Catálogo de Productos</h1>
+    <p>Explora nuestra selección de productos premium y agrégalos a tu wishlist.</p>
+  </div>
+
+  @if (productos.length === 0) {
+    <div class="no-products">
+      <mat-icon>inventory_2</mat-icon>
+      <p>No se encontraron productos disponibles en el catálogo.</p>
+      <button mat-stroked-button color="primary" (click)="loadProducts()">Reintentar</button>
+    </div>
+  } @else {
+    <div class="product-grid">
+      @for (p of productos; track p.id) {
+        <mat-card class="product-card">
+          <div class="card-image-placeholder">
+            <span class="category-badge">{{ p.categoria }}</span>
+            <mat-icon class="product-icon">shopping_bag</mat-icon>
+          </div>
+          <mat-card-content class="card-content">
+            <h3 class="product-title">{{ p.nombre }}</h3>
+            <p class="product-desc">{{ p.descripcion }}</p>
+            
+            <div class="product-meta">
+              <span class="product-price">${{ p.precio | number:'1.2-2' }}</span>
+              <mat-chip-set>
+                <mat-chip class="stock-chip" [class.out-of-stock]="p.stock === 0">
+                  {{ p.stock > 0 ? p.stock + ' disp.' : 'Agotado' }}
+                </mat-chip>
+              </mat-chip-set>
+            </div>
+          </mat-card-content>
+          <mat-card-actions class="card-actions">
+            <button mat-flat-button class="wishlist-btn" (click)="agregarWishlist(p.id, p.nombre)" [disabled]="p.stock === 0">
+              <mat-icon>favorite</mat-icon>
+              Agregar a Wishlist
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  }
+</div>
